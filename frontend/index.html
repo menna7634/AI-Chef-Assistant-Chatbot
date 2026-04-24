@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chef Menna</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!--   SIDEBAR   -->
+<aside id="sidebar">
+
+  <div>
+    <div class="sidebar-logo">Chef<br><span>Menna</span> 👨‍🍳</div>
+    <p style="font-size:0.72rem;color:var(--smoke);margin-top:0.4rem;">Michelin-Star AI Kitchen</p>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <!-- Personality -->
+  <div class="ctrl-group">
+    <div class="sidebar-label">Chef Personality</div>
+    <select id="personality" title="Choose the chef's tone and style of responses">
+      <option value="friendly">😊 Friendly (default)</option>
+      <option value="classic">🎩 Classic</option>
+      <option value="funny">😄 Funny</option>
+      <option value="strict">😤 Strict</option>
+    </select>
+  </div>
+
+  <!-- Response style -->
+  <div class="ctrl-group">
+    <div class="sidebar-label">Response Style</div>
+    <select id="response-style" title="Choose how detailed the chef's responses should be">
+      <option value="detailed">📖 Detailed</option>
+      <option value="short">⚡ Short</option>
+    </select>
+  </div>
+
+  <!-- Creativity -->
+  <div class="ctrl-group">
+    <div class="sidebar-label">Creativity — <span id="creativity-val">70%</span></div>
+    <input type="range" id="creativity" min="0" max="100" value="70" placeholder="Choose the level of creativity for the chef's responses"/>
+    <div class="range-labels"><span>Classic</span><span>Fusion</span></div>
+  </div>
+
+  <!-- Step mode -->
+  <div class="ctrl-group">
+    <div class="sidebar-label">Step-by-Step Mode</div>
+    <div class="toggle-row">
+      <span style="font-size:0.8rem;color:var(--smoke)">One step at a time</span>
+      <div class="toggle" id="step-toggle"></div>
+    </div>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <!-- Clear -->
+  <button onclick="clearChat()" style="
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--smoke);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    padding: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  " onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--cream)'"
+     onmouseout="this.style.borderColor='rgba(201,168,76,0.3)';this.style.color='var(--smoke)'">
+    🗑️ &nbsp; New Conversation
+  </button>
+
+  <div class="sidebar-footer">
+    <span style="color:var(--gold);font-size:0.7rem;">✦ Chef Menna v1.0</span>
+  </div>
+</aside>
+
+<!--   MAIN   -->
+<main id="main">
+
+  <!-- Header -->
+  <header id="header">
+    <div class="chef-avatar">👨‍🍳</div>
+    <div>
+      <div class="header-title">Chef Menna</div>
+      <div class="header-subtitle">Your Michelin-Star AI Chef</div>
+    </div>
+    <div class="status-dot" title="Online"></div>
+  </header>
+
+  <!-- Messages -->
+  <div id="messages">
+    <!-- Welcome shown when empty -->
+    <div id="welcome">
+      <div class="welcome-icon">🍽️</div>
+      <div class="welcome-title">Welcome to the<br><em>Kitchen</em></div>
+      <div class="welcome-sub">
+        Tell me what ingredients you have and I'll guide you to something delicious — step by step.
+      </div>
+      <div class="quick-chips">
+        <div class="chip" onclick="sendQuick('I have chicken, garlic, and lemon.')">🍋 Chicken & Lemon</div>
+        <div class="chip" onclick="sendQuick('I have eggs, cheese, and some vegetables.')">🥚 Eggs & Cheese</div>
+        <div class="chip" onclick="sendQuick('I have pasta, tomatoes, and basil.')">🍅 Pasta & Tomatoes</div>
+        <div class="chip" onclick="sendQuick('What can I make with rice and shrimp?')">🍤 Rice & Shrimp</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div id="input-area">
+    <div class="input-row">
+      <textarea
+        id="user-input"
+        rows="1"
+        placeholder="Tell me what ingredients you have…"
+      ></textarea>
+      <button id="send-btn" onclick="sendMessage()" title="Send your message (Enter)">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="hint">Press Enter to send · Shift+Enter for new line</div>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
